@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Layout Example</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header */
+        header {
+            background: #4ca3af;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* Main layout */
+        .container {
+            display: flex;
+            min-height: 80vh;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 25%;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        /* Content */
+        main {
+            width: 75%;
+            padding: 20px;
+            background: #ffffff;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Website Header</h1>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h3>Sidebar</h3>
+            <p>Links / Menu</p>
+        </aside>
+
+        <main>
+            <h2>Main Content</h2>
+            <p>This is the content area.</p>
+        </main>
+    </div>
+
+    <footer>
+        <p>Footer Section</p>
+    </footer>
+
+</body>
+</html>

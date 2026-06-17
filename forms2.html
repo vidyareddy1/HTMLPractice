@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Step Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:550px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#666;
+}
+
+.steps{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+.step{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:#999;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.line{
+    width:100px;
+    height:2px;
+    background:#ccc;
+}
+
+.active{
+    background:#000;
+}
+
+.form-box{
+    background:#e0e0e0;
+    padding:25px;
+    border-radius:12px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    margin-bottom:5px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.gender{
+    display:flex;
+    gap:20px;
+}
+
+.gender label{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.gender input{
+    width:auto;
+}
+
+.dob-labels{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.dob-labels div{
+    flex:1;
+}
+
+.dob{
+    display:flex;
+    gap:10px;
+}
+
+.dob select{
+    flex:1;
+}
+
+.btn{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:#000;
+    color:white;
+    cursor:pointer;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Join Us</h1>
+        <p>Fill the details below to create your account.</p>
+    </div>
+
+    <div class="steps">
+        <div id="c1" class="step active">1</div>
+        <div class="line"></div>
+        <div id="c2" class="step">2</div>
+        <div class="line"></div>
+        <div id="c3" class="step">3</div>
+    </div>
+
+    <form id="joinForm">
+
+        <!-- STEP 1 -->
+        <div id="step1" class="form-box">
+
+            <h3>Basic Info</h3>
+
+            <label>First Name</label>
+            <input type="text" id="fname" name="fname"
+            pattern="[A-Za-z]{2,20}" required
+            title="Only letters allowed">
+
+            <label>Middle Name</label>
+            <input type="text" id="mname" name="mname"
+            pattern="[A-Za-z]*"
+            title="Only letters allowed">
+
+            <label>Last Name</label>
+            <input type="text" id="lname" name="lname"
+            pattern="[A-Za-z]{2,20}" required
+            title="Only letters allowed">
+
+            <label>Gender</label>
+            <div class="gender">
+                <label><input type="radio" name="gender" value="Female" required> Female</label>
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Non-Binary"> Non-Binary</label>
+            </div>
+
+            <label>Date of Birth</label>
+
+            <div class="dob-labels">
+                <div>Month</div>
+                <div>Date</div>
+                <div>Year</div>
+            </div>
+
+            <div class="dob">
+                <select required>
+                    <option value="">Month</option>
+                    <option>January</option>
+                    <option>February</option>
+                    <option>March</option>
+                    <option>April</option>
+                    <option>May</option>
+                    <option>June</option>
+                    <option>July</option>
+                    <option>August</option>
+                    <option>September</option>
+                    <option>October</option>
+                    <option>November</option>
+                    <option>December</option>
+                </select>
+
+                <select required>
+                    <option value="">Date</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6</option>
+                    <option>7</option><option>8</option><option>9</option>
+                    <option>10</option><option>11</option><option>12</option>
+                    <option>13</option><option>14</option><option>15</option>
+                    <option>16</option><option>17</option><option>18</option>
+                    <option>19</option><option>20</option><option>21</option>
+                    <option>22</option><option>23</option><option>24</option>
+                    <option>25</option><option>26</option><option>27</option>
+                    <option>28</option><option>29</option><option>30</option>
+                    <option>31</option>
+                </select>
+
+                <select required>
+                    <option value="">Year</option>
+                    <option>2000</option>
+                    <option>2001</option>
+                    <option>2002</option>
+                    <option>2003</option>
+                    <option>2004</option>
+                    <option>2005</option>
+                    <option>2006</option>
+                    <option>2007</option>
+                    <option>2008</option>
+                    <option>2009</option>
+                    <option>2010</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn" onclick="nextStep(2)">Next</button>
+
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" class="form-box" style="display:none;">
+
+            <h3>Contact Info</h3>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+            title="Enter valid 10 digit mobile number">
+
+            <label>Address</label>
+            <input type="text" id="address"
+            minlength="5"
+            required>
+
+            <button type="button" class="btn" onclick="nextStep(3)">Next</button>
+
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step3" class="form-box" style="display:none;">
+
+            <h3>Login Info</h3>
+
+            <label>Username</label>
+            <input type="text" id="username"
+            pattern="[A-Za-z0-9_]{4,15}"
+            required
+            title="4-15 characters only">
+
+            <label>Password</label>
+            <input type="password" id="password"
+            minlength="6"
+            required>
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+            required>
+
+            <button type="submit" class="btn">Submit</button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+function nextStep(step){
+
+    if(step === 2){
+
+        let fname = document.getElementById("fname");
+        let lname = document.getElementById("lname");
+
+        if(!fname.checkValidity()){
+            fname.reportValidity();
+            return;
+        }
+
+        if(!lname.checkValidity()){
+            lname.reportValidity();
+            return;
+        }
+    }
+
+    if(step === 3){
+
+        let email = document.getElementById("email");
+        let phone = document.getElementById("phone");
+        let address = document.getElementById("address");
+
+        if(!email.checkValidity()){
+            email.reportValidity();
+            return;
+        }
+
+        if(!phone.checkValidity()){
+            phone.reportValidity();
+            return;
+        }
+
+        if(!address.checkValidity()){
+            address.reportValidity();
+            return;
+        }
+    }
+
+    document.getElementById("step1").style.display="none";
+    document.getElementById("step2").style.display="none";
+    document.getElementById("step3").style.display="none";
+
+    document.getElementById("step"+step).style.display="block";
+
+    document.getElementById("c1").classList.remove("active");
+    document.getElementById("c2").classList.remove("active");
+    document.getElementById("c3").classList.remove("active");
+
+    document.getElementById("c"+step).classList.add("active");
+}
+
+document.getElementById("joinForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(password !== confirmPassword){
+        alert("Passwords do not match!");
+        return;
+    }
+
+    alert("Form Submitted Successfully!");
+
+    this.reset();
+
+    document.getElementById("step1").style.display="block";
+    document.getElementById("step2").style.display="none";
+    document.getElementById("step3").style.display="none";
+
+    document.getElementById("c1").classList.add("active");
+    document.getElementById("c2").classList.remove("active");
+    document.getElementById("c3").classList.remove("active");
+});
+
+</script>
+
+</body>
+</html>
