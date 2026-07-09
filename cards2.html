@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landscape Card</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fd;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Background Boxes */
+
+.box1{
+    position:absolute;
+    width:170px;
+    height:170px;
+    background:#e7ecff;
+    top:80px;
+    left:32%;
+}
+
+.box2{
+    position:absolute;
+    width:190px;
+    height:190px;
+    background:#e7ecff;
+    bottom:70px;
+    right:32%;
+}
+
+/* Card */
+
+.card{
+    width:360px;
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+    position:relative;
+    z-index:10;
+}
+
+/* Image */
+
+.image{
+    position:relative;
+}
+
+.image img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+/* Badge */
+
+.badge{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:#216bff;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+/* Content */
+
+.content{
+    padding:28px;
+}
+
+.content h1{
+    font-size:25px;
+    color:#111;
+    line-height:1.2;
+    margin-bottom:18px;
+}
+
+.content p{
+    color:#8a8a8a;
+    line-height:1.8;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:#222;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#000;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="box1"></div>
+<div class="box2"></div>
+
+<div class="card">
+
+<div class="image">
+
+<!-- ADD YOUR IMAGE HERE -->
+<img src="C:\Users\ADMIN\Downloads\new-york-city.jpg" alt="Landscape">
+
+<div class="badge">New</div>
+
+</div>
+
+<div class="content">
+
+<h1>Take a perfect landscape photo</h1>
+
+<p>
+When taking landscape photos, make sure you bump up your
+f-stop to 8 or 10. It will make your images much sharper.
+If the lighting isn't great, you might need to use a tripod.
+</p>
+
+<button>Read More</button>
+
+</div>
+
+</div>
+
+</body>
+</html>
