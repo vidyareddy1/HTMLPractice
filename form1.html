@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Login with OTP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+}
+
+.login-box{
+width:400px;
+background:#1e293b;
+padding:35px;
+border-radius:15px;
+box-shadow:0 15px 35px rgba(0,0,0,.5);
+}
+
+h2{
+text-align:center;
+color:#fff;
+margin-bottom:8px;
+font-size:30px;
+}
+
+.subtitle{
+text-align:center;
+color:#cbd5e1;
+margin-bottom:25px;
+font-size:14px;
+}
+
+.user_data{
+width:100%;
+padding:14px;
+margin-bottom:18px;
+border:none;
+border-radius:8px;
+background:#334155;
+color:#fff;
+font-size:15px;
+outline:none;
+}
+
+.user_data::placeholder{
+color:#cbd5e1;
+}
+
+.password-box{
+position:relative;
+}
+
+.show-btn{
+position:absolute;
+right:15px;
+top:15px;
+color:#38bdf8;
+cursor:pointer;
+font-size:14px;
+font-weight:bold;
+}
+
+.remember{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+color:#fff;
+font-size:14px;
+}
+
+.remember a{
+color:#38bdf8;
+text-decoration:none;
+}
+
+.remember a:hover{
+text-decoration:underline;
+}
+
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:8px;
+background:#2563eb;
+color:#fff;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+margin-top:10px;
+}
+
+.btn:hover{
+background:#1d4ed8;
+}
+
+#otpSection{
+display:none;
+margin-top:20px;
+}
+
+.signup{
+margin-top:20px;
+text-align:center;
+color:#fff;
+}
+
+.signup a{
+color:#38bdf8;
+text-decoration:none;
+font-weight:600;
+}
+
+.signup a:hover{
+text-decoration:underline;
+}
+
+@media(max-width:450px){
+
+.login-box{
+width:90%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Welcome Back</h2>
+
+<p class="subtitle">Login to your account</p>
+
+<form>
+
+<input
+type="email"
+id="email"
+class="user_data"
+placeholder="Enter Email Address"
+required>
+
+<div class="password-box">
+
+<input
+type="password"
+id="password"
+class="user_data"
+placeholder="Enter Password"
+required>
+
+<span class="show-btn" onclick="togglePassword()">Show</span>
+
+</div>
+
+<div class="remember">
+
+<label>
+
+<input type="checkbox">
+
+ Remember Me
+
+</label>
+
+<a href="#" onclick="forgotPassword()">Forgot Password?</a>
+
+</div>
+
+<button
+type="button"
+class="btn"
+onclick="sendOTP()">
+
+Send OTP
+
+</button>
+
+<div id="otpSection">
+
+<input
+type="text"
+id="otp"
+class="user_data"
+placeholder="Enter 6 Digit OTP">
+
+<button
+type="button"
+class="btn"
+onclick="verifyOTP()">
+
+Verify OTP
+
+</button>
+
+</div>
+
+<div class="signup">
+
+Don't have an account?
+
+<a href="#" onclick="createAccount()">
+
+Create Account
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+let generatedOTP="";
+
+function togglePassword(){
+
+let password=document.getElementById("password");
+let btn=document.querySelector(".show-btn");
+
+if(password.type==="password"){
+password.type="text";
+btn.innerHTML="Hide";
+}
+else{
+password.type="password";
+btn.innerHTML="Show";
+}
+
+}
+
+function sendOTP(){
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+if(email==="" || password===""){
+alert("Please enter Email and Password");
+return;
+}
+
+generatedOTP=Math.floor(100000+Math.random()*900000).toString();
+
+alert("Your Demo OTP is : "+generatedOTP);
+
+document.getElementById("otpSection").style.display="block";
+
+}
+
+function verifyOTP(){
+
+let otp=document.getElementById("otp").value;
+
+if(otp===generatedOTP){
+
+alert("Login Successful!");
+
+window.location.reload();
+
+}
+else{
+
+alert("Invalid OTP");
+
+}
+
+}
+
+function forgotPassword(){
+
+let email=prompt("Enter your registered email");
+
+if(email){
+
+let newPassword=prompt("Enter your new password");
+
+if(newPassword){
+
+alert("Password changed successfully (Demo)");
+
+}
+
+}
+
+}
+
+function createAccount(){
+
+let name=prompt("Enter your Name");
+
+if(!name) return;
+
+let email=prompt("Enter Email");
+
+if(!email) return;
+
+let password=prompt("Create Password");
+
+if(!password) return;
+
+alert("Account Created Successfully (Demo)");
+
+}
+
+</script>
+
+</body>
+</html>
